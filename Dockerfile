@@ -1,10 +1,8 @@
+FROM node:20-slim AS node
 FROM oven/bun:1-debian
 
-# Install Node.js 20 (required by scripts/fetch-webblox.mjs)
-RUN apt-get update && apt-get install -y curl && \
-    curl -fsSL https://nodesource.com | bash - && \
-    apt-get install -y nodejs && \
-    rm -rf /var/lib/apt/lists/*
+# Copy Node.js binary directly from the official Node image
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
 
 WORKDIR /app
 
